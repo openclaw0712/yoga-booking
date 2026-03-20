@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瑜伽預約</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.73;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .success {
+            display: none;
+            text-align: center;
+            color: #28a745;
+            padding: 20px;
+            background: #d4edda;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧘 瑜伽預約</h1>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label>姓名</label>
+                <input type="text" name="name" required placeholder="請輸入姓名">
+            </div>
+            <div class="form-group">
+                <label>電話</label>
+                <input type="tel" name="phone" required placeholder="請輸入電話">
+            </div>
+            <div class="form-group">
+                <label>選擇課程</label>
+                <select name="course" required>
+                    <option value="">請選擇課程</option>
+                    <option value="hatha">哈達瑜伽 (Hatha)</option>
+                    <option value="vinyasa">流動瑜伽 (Vinyasa)</option>
+                    <option value="yin">陰瑜伽 (Yin)</option>
+                    <option value="hot">熱瑜伽 (Hot Yoga)</option>
+                    <option value="restorative">修復瑜伽 (Restorative)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>選擇日期</label>
+                <input type="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label>選擇時段</label>
+                <select name="time" required>
+                    <option value="">請選擇時段</option>
+                    <option value="09:00">早上 9:00</option>
+                    <option value="10:30">早上 10:30</option>
+                    <option value="14:00">下午 2:00</option>
+                    <option value="16:00">下午 4:00</option>
+                    <option value="19:00">晚上 7:00</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>備註（選填）</label>
+                <textarea name="note" rows="3" placeholder="有任何特殊需求嗎？"></textarea>
+            </div>
+            <button type="submit">確認預約</button>
+        </form>
+        <div class="success" id="successMessage">
+            ✅ 預約成功！我們會盡快與您聯繫確認。
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('bookingForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        // 設置最低日期為今天
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[name="date"]').setAttribute('min', today);
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            console.log('預約資料：', data);
+            
+            form.style.display = 'none';
+            successMessage.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
